@@ -20,8 +20,25 @@
   ol.steps b{display:block;font-size:19px}
   ol.steps span{color:var(--ink3);font-size:16px}
   .num{display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;margin-right:10px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 6px 22px rgba(20,30,50,.08)}
-  video{display:block;width:100%;height:auto;border-radius:10px;background:#141e32}
+  /* the video is wider than the text column; its controls stand below the picture, so they never cover the captions */
+  .wide{width:min(1400px,96vw,calc((100vh - 130px)*16/9));min-width:min(640px,96vw);margin-left:50%;transform:translateX(-50%)}   /* the whole player fits into the window */
+  .player{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 6px 22px rgba(20,30,50,.08);display:flex;flex-direction:column}
+  .screen{position:relative;border-radius:10px;overflow:hidden;background:var(--ink);cursor:pointer;line-height:0}
+  video{display:block;width:100%;height:auto}
+  .big{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;border:0;background:rgba(20,30,50,.82);cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .big svg{width:44px;height:44px;fill:#fff;margin-left:6px}
+  .big[hidden]{display:none}
+  .bar{display:none;align-items:center;gap:14px;padding:12px 6px 2px}
+  .js .bar{display:flex}
+  .bar button{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .bar button:hover,.bar button:focus-visible{background:#eef1f6}
+  .bar svg{width:22px;height:22px;fill:var(--ink)}
+  .bar input[type=range]{flex:1;min-width:60px;accent-color:var(--ink);height:28px;cursor:pointer}
+  .bar .t{flex:none;font-variant-numeric:tabular-nums;color:var(--ink2);font-size:16px;min-width:96px;text-align:right}
+  .player:fullscreen{border-radius:0;border:0;padding:0;background:var(--ink);justify-content:center}
+  .player:fullscreen .screen{border-radius:0;flex:1;min-height:0;display:flex;align-items:center}
+  .player:fullscreen video{max-height:100%;object-fit:contain}
+  .player:fullscreen .bar{background:#fff;padding:10px 16px}
   .hint{color:var(--ink3);font-size:15.5px;margin:10px 4px 0}
   .go{margin:28px 0 8px;text-align:center}
   a.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:650;font-size:20px;padding:15px 34px;border-radius:12px}
@@ -32,7 +49,7 @@
   summary{cursor:pointer;color:var(--blue);font-size:16.5px}
   .fine{color:var(--ink2);font-size:16px}
   a{color:var(--blue)}
-  @media (max-width:700px){ ol.steps{grid-template-columns:1fr} h1{font-size:25px} }
+  @media (max-width:700px){ ol.steps{grid-template-columns:1fr} h1{font-size:25px} .bar .t{min-width:0} }
 </style>
 </head>
 <body>
@@ -44,13 +61,24 @@
     <li><b><span class="num">1</span>Watch the video</b><span>About one and a half minutes. No sound. You can pause at any time.</span></li>
     <li><b><span class="num">2</span>Answer the questionnaire</b><span>About 6 minutes. Anonymous.</span></li>
   </ol>
-  <div class="card">
-    <video controls preload="metadata" poster="poster.jpg" playsinline>
-      <source src="video.mp4" type="video/mp4">
-      Your browser cannot play the video. <a href="video.mp4">Download the video</a>.
-    </video>
+  <div class="wide">
+    <div class="player" id="player">
+      <div class="screen" id="screen">
+        <video id="vid" controls preload="metadata" poster="poster.jpg" playsinline>
+          <source src="video.mp4" type="video/mp4">
+          Your browser cannot play the video. <a href="video.mp4">Download the video</a>.
+        </video>
+        <button class="big" id="big" type="button" aria-label="Play the video" hidden><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button>
+      </div>
+      <div class="bar">
+        <button id="pp" type="button" aria-label="Play"><svg viewBox="0 0 24 24" id="ppIcon"><path d="M6 4l14 8-14 8z"/></svg></button>
+        <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Position in the video">
+        <span class="t" id="time">0:00 / 0:00</span>
+        <button id="fs" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button>
+      </div>
+    </div>
   </div>
-  <p class="hint">The video has captions and no sound. Use the full-screen button for a larger picture.</p>
+  <p class="hint">The video has captions and no sound. Click the picture to pause.</p>
   <div class="go">
     <a class="btn" id="go" href="#" target="_blank" rel="noopener">Go to the questionnaire</a>
     <div class="time" id="goNote">Opens in a new tab, so that the video stays open.</div>
@@ -60,8 +88,8 @@
     <p class="fine">Taking part is voluntary. The questionnaire is anonymous: it asks for no names and no company names. The answers are used only for this master's thesis and are reported only in summary form. This page is hosted on GitHub; the questionnaire runs on the survey server of TU Berlin, where the answers are stored.</p>
   </details>
   <details>
-    <summary>Want to see more of the assistant?</summary>
-    <p class="fine">Eight recorded runs of the assistant can be played back step by step: <a href="../replay/" target="_blank" rel="noopener">recorded runs</a>. This is optional and not needed for the questionnaire.</p>
+    <summary>Try the assistant step by step (optional)</summary>
+    <p class="fine">You can click through recorded examples of the assistant. A guide shows what to click: <a href="guided/">open the step-by-step version</a>. This is not needed for the questionnaire.</p>
   </details>
 </main>
 <script>
@@ -70,6 +98,35 @@
   const go = document.getElementById("go");
   if (SURVEY_URL) { go.href = SURVEY_URL; }
   else { go.classList.add("off"); go.textContent = "Questionnaire (link follows)"; document.getElementById("goNote").textContent = ""; }
+
+  // own controls below the picture (the controls of the browser lie on the picture and would cover the captions)
+  (function(){
+    const v = document.getElementById("vid"), player = document.getElementById("player"), screen = document.getElementById("screen"),
+          big = document.getElementById("big"), pp = document.getElementById("pp"), icon = document.getElementById("ppIcon"),
+          seek = document.getElementById("seek"), time = document.getElementById("time"), fs = document.getElementById("fs");
+    const PLAY = '<path d="M6 4l14 8-14 8z"/>', PAUSE = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+    v.controls = false; document.documentElement.classList.add("js"); big.hidden = false;
+    const mmss = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+    let dragging = false;
+    const show = () => {
+      if (!dragging && v.duration) seek.value = Math.round(1000 * v.currentTime / v.duration);
+      time.textContent = mmss(v.currentTime) + " / " + mmss(v.duration);
+    };
+    const toggle = () => { if (v.paused || v.ended) v.play(); else v.pause(); };
+    const state = () => { const on = !v.paused && !v.ended; icon.innerHTML = on ? PAUSE : PLAY; pp.setAttribute("aria-label", on ? "Pause" : "Play"); big.hidden = on || v.currentTime > 0 && !v.ended; };
+    pp.onclick = toggle; big.onclick = ev => { ev.stopPropagation(); toggle(); }; screen.onclick = toggle;
+    ["play", "pause", "ended"].forEach(e => v.addEventListener(e, state));
+    ["timeupdate", "loadedmetadata", "durationchange"].forEach(e => v.addEventListener(e, show));
+    seek.addEventListener("input", () => { dragging = true; if (v.duration) { v.currentTime = v.duration * seek.value / 1000; time.textContent = mmss(v.currentTime) + " / " + mmss(v.duration); } });
+    seek.addEventListener("change", () => { dragging = false; });
+    fs.onclick = () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (player.requestFullscreen) player.requestFullscreen();
+      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();      // iPhone: only the video itself can go full screen
+    };
+    document.addEventListener("keydown", ev => { if (ev.code === "Space" && document.activeElement === document.body) { ev.preventDefault(); toggle(); } });
+    show(); state();
+  })();
 </script>
 </body>
 </html>
