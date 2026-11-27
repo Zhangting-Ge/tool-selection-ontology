@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tool selection for milling: a short study</title>
+<style>
+  :root{--ink:#141e32;--ink2:#3c475a;--ink3:#6b7686;--line:#dee2e8;--paper:#f3f5f8;--blue:#3b5bdb}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:18px 24px}
+  header b{font-size:22px}
+  header span{display:block;color:var(--ink3);font-size:16px}
+  main{max-width:1040px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:30px;line-height:1.25;margin:0 0 10px}
+  .lead{color:var(--ink2);margin:0 0 22px}
+  ol.steps{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  ol.steps li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  ol.steps b{display:block;font-size:19px}
+  ol.steps span{color:var(--ink3);font-size:16px}
+  .num{display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;margin-right:10px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 6px 22px rgba(20,30,50,.08)}
+  video{display:block;width:100%;height:auto;border-radius:10px;background:#141e32}
+  .hint{color:var(--ink3);font-size:15.5px;margin:10px 4px 0}
+  .go{margin:28px 0 8px;text-align:center}
+  a.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:650;font-size:20px;padding:15px 34px;border-radius:12px}
+  a.btn:hover,a.btn:focus{background:#24324f}
+  a.btn.off{background:#9aa3b2;pointer-events:none}
+  .time{color:var(--ink3);font-size:16px;margin-top:8px}
+  details{margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+  summary{cursor:pointer;color:var(--blue);font-size:16.5px}
+  .fine{color:var(--ink2);font-size:16px}
+  a{color:var(--blue)}
+  @media (max-width:700px){ ol.steps{grid-template-columns:1fr} h1{font-size:25px} }
+</style>
+</head>
+<body>
+<header><b>Tool selection for milling</b><span>A short study for a master's thesis at TU Berlin</span></header>
+<main>
+  <h1>How should a system choose a milling tool?</h1>
+  <p class="lead">The video shows one task in two systems: Siemens NX and the Tool Selection Assistant developed in this thesis. Afterwards we ask for your opinion. You do not need to install anything.</p>
+  <ol class="steps">
+    <li><b><span class="num">1</span>Watch the video</b><span>About one and a half minutes. No sound. You can pause at any time.</span></li>
+    <li><b><span class="num">2</span>Answer the questionnaire</b><span>About 6 minutes. Anonymous.</span></li>
+  </ol>
+  <div class="card">
+    <video controls preload="metadata" poster="poster.jpg" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser cannot play the video. <a href="video.mp4">Download the video</a>.
+    </video>
+  </div>
+  <p class="hint">The video has captions and no sound. Use the full-screen button for a larger picture.</p>
+  <div class="go">
+    <a class="btn" id="go" href="#" target="_blank" rel="noopener">Go to the questionnaire</a>
+    <div class="time" id="goNote">Opens in a new tab, so that the video stays open.</div>
+  </div>
+  <details>
+    <summary>Taking part and your data</summary>
+    <p class="fine">Taking part is voluntary. The questionnaire is anonymous: it asks for no names and no company names. The answers are used only for this master's thesis and are reported only in summary form. This page is hosted on GitHub; the questionnaire runs on the survey server of TU Berlin, where the answers are stored.</p>
+  </details>
+  <details>
+    <summary>Want to see more of the assistant?</summary>
+    <p class="fine">Eight recorded runs of the assistant can be played back step by step: <a href="../replay/" target="_blank" rel="noopener">recorded runs</a>. This is optional and not needed for the questionnaire.</p>
+  </details>
+</main>
+<script>
+  // the link of the questionnaire (LimeSurvey); empty = not online yet
+  const SURVEY_URL = "https://umfragen.tu-berlin.de/index.php/423685?lang=en";
+  const go = document.getElementById("go");
+  if (SURVEY_URL) { go.href = SURVEY_URL; }
+  else { go.classList.add("off"); go.textContent = "Questionnaire (link follows)"; document.getElementById("goNote").textContent = ""; }
+</script>
+</body>
+</html>
