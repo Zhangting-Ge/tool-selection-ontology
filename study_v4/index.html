@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tool selection for milling: a short study</title>
+<style>
+  :root{--ink:#141e32;--ink2:#3c475a;--ink3:#6b7686;--line:#dee2e8;--paper:#f3f5f8;--blue:#3b5bdb}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:18px 24px}
+  header b{font-size:22px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  header span{display:block;color:var(--ink3);font-size:16px}
+  .lang{flex:none;display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .lang button{border:0;background:#fff;color:var(--ink2);font:inherit;font-size:16px;font-weight:650;padding:8px 14px;cursor:pointer}
+  .lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+  main{max-width:1040px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:30px;line-height:1.25;margin:0 0 10px}
+  .lead{color:var(--ink2);margin:0 0 22px}
+  ol.steps{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  ol.steps li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  ol.steps b{display:block;font-size:19px}
+  ol.steps span{color:var(--ink3);font-size:16px}
+  .num{display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;margin-right:10px}
+  /* the video is wider than the text column; its controls stand below the picture, so they never cover the captions */
+  .wide{width:min(1400px,96vw,calc((100vh - 130px)*16/9));min-width:min(640px,96vw);margin-left:50%;transform:translateX(-50%)}   /* the whole player fits into the window */
+  .player{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 6px 22px rgba(20,30,50,.08);display:flex;flex-direction:column}
+  .screen{position:relative;border-radius:10px;overflow:hidden;background:var(--ink);cursor:pointer;line-height:0}
+  video{display:block;width:100%;height:auto}
+  .big{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;border:0;background:rgba(20,30,50,.82);cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .big svg{width:44px;height:44px;fill:#fff;margin-left:6px}
+  .big[hidden]{display:none}
+  .bar{display:none;align-items:center;gap:14px;padding:12px 6px 2px}
+  .js .bar{display:flex}
+  .bar button{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .bar button:hover,.bar button:focus-visible{background:#eef1f6}
+  .bar svg{width:22px;height:22px;fill:var(--ink)}
+  .bar input[type=range]{flex:1;min-width:60px;accent-color:var(--ink);height:28px;cursor:pointer}
+  .bar .t{flex:none;font-variant-numeric:tabular-nums;color:var(--ink2);font-size:16px;min-width:96px;text-align:right}
+  .player:fullscreen{border-radius:0;border:0;padding:0;background:var(--ink);justify-content:center}
+  .player:fullscreen .screen{border-radius:0;flex:1;min-height:0;display:flex;align-items:center}
+  .player:fullscreen video{max-height:100%;object-fit:contain}
+  .player:fullscreen .bar{background:#fff;padding:10px 16px}
+  .hint{color:var(--ink3);font-size:15.5px;margin:10px 4px 0}
+  .go{margin:28px 0 8px;text-align:center}
+  a.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:650;font-size:20px;padding:15px 34px;border-radius:12px}
+  a.btn:hover,a.btn:focus{background:#24324f}
+  a.btn.off{background:#9aa3b2;pointer-events:none}
+  .time{color:var(--ink3);font-size:16px;margin-top:8px}
+  details{margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+  summary{cursor:pointer;color:var(--blue);font-size:16.5px}
+  .fine{color:var(--ink2);font-size:16px}
+  a{color:var(--blue)}
+  @media (max-width:700px){ ol.steps{grid-template-columns:1fr} h1{font-size:25px} .bar .t{min-width:0} }
+</style>
+</head>
+<body>
+<header><div><b data-t="hd">Tool selection for milling</b><span data-t="hs">A short study for a master's thesis at TU Berlin</span></div>
+  <div class="lang" role="group" aria-label="Language / Sprache"><button type="button" id="lEn" aria-pressed="true">English</button><button type="button" id="lDe" aria-pressed="false">Deutsch</button></div></header>
+<main>
+  <h1 data-t="h1">How should a system choose a milling tool?</h1>
+  <p class="lead" data-t="lead">The video shows one task in two systems: Siemens NX and the Tool Selection Assistant developed in this thesis. Afterwards we ask for your opinion. You do not need to install anything.</p>
+  <ol class="steps">
+    <li><b><span class="num">1</span><span data-t="s1" style="display:inline;color:inherit;font-size:inherit">Watch the video</span></b><span data-t="s1b">About one and a half minutes. No sound. You can pause at any time.</span></li>
+    <li><b><span class="num">2</span><span data-t="s2" style="display:inline;color:inherit;font-size:inherit">Answer the questionnaire</span></b><span data-t="s2b">About 4 minutes. Anonymous.</span></li>
+  </ol>
+  <div class="wide">
+    <div class="player" id="player">
+      <div class="screen" id="screen">
+        <video id="vid" controls preload="metadata" poster="poster_en.jpg" src="video_en.mp4" playsinline>
+          Your browser cannot play the video. <a href="video_en.mp4">Download the video</a> (<a href="video_de.mp4">Deutsch</a>).
+        </video>
+        <button class="big" id="big" type="button" aria-label="Play the video" hidden><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button>
+      </div>
+      <div class="bar">
+        <button id="pp" type="button" aria-label="Play"><svg viewBox="0 0 24 24" id="ppIcon"><path d="M6 4l14 8-14 8z"/></svg></button>
+        <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Position in the video">
+        <span class="t" id="time">0:00 / 0:00</span>
+        <button id="fs" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <p class="hint" data-t="hint">The video has captions and no sound. Click the picture to pause.</p>
+  <div class="go">
+    <a class="btn" id="go" href="#" target="_blank" rel="noopener" data-t="go">Go to the questionnaire</a>
+    <div class="time" id="goNote" data-t="gon">Opens in a new tab, so that the video stays open.</div>
+  </div>
+  <details>
+    <summary data-t="d1">Taking part and your data</summary>
+    <p class="fine" data-t="d1b">Taking part is voluntary. The questionnaire is anonymous: it asks for no names and no company names. The answers are used only for this master's thesis and are reported only in summary form. This page is hosted on GitHub; the questionnaire runs on the survey server of TU Berlin, where the answers are stored.</p>
+  </details>
+  <details>
+    <summary data-t="d2">Try the assistant step by step (optional)</summary>
+    <p class="fine" data-t="d2b">You can click through recorded examples of the assistant. A guide shows what to click: <a href="guided/">open the step-by-step version</a>. This is not needed for the questionnaire.</p>
+  </details>
+</main>
+<script>
+  // the link of the questionnaire (LimeSurvey); empty = not online yet. The language of the page is passed on.
+  const SURVEY_URL = "https://umfragen.tu-berlin.de/index.php/238172";
+  const go = document.getElementById("go");
+  // the page in two languages; the video changes with the language
+  const DE = {
+    title: "Werkzeugauswahl beim Fräsen: eine kurze Studie",
+    hd: "Werkzeugauswahl beim Fräsen", hs: "Eine kurze Studie für eine Masterarbeit an der TU Berlin",
+    h1: "Wie sollte ein System ein Fräswerkzeug auswählen?",
+    lead: "Das Video zeigt eine Aufgabe in zwei Systemen: Siemens NX und dem Tool Selection Assistant, der in dieser Arbeit entwickelt wurde. Danach bitten wir um Ihre Einschätzung. Sie müssen nichts installieren.",
+    s1: "Video ansehen", s1b: "Etwa anderthalb Minuten. Ohne Ton. Sie können jederzeit anhalten.",
+    s2: "Fragebogen beantworten", s2b: "Etwa 4 Minuten. Anonym.",
+    hint: "Das Video hat deutsche Untertitel und keinen Ton. Die Oberflächen der beiden Systeme sind englisch. Zum Anhalten auf das Bild klicken.",
+    go: "Zum Fragebogen", gon: "Öffnet sich in einem neuen Tab, damit das Video offen bleibt.",
+    d1: "Teilnahme und Ihre Daten",
+    d1b: "Die Teilnahme ist freiwillig. Der Fragebogen ist anonym: Er fragt weder nach Namen noch nach Firmennamen. Die Antworten werden nur für diese Masterarbeit verwendet und nur zusammengefasst berichtet. Diese Seite liegt bei GitHub; der Fragebogen läuft auf dem Umfrageserver der TU Berlin, wo die Antworten gespeichert werden.",
+    d2: "Den Assistenten Schritt für Schritt ausprobieren (optional)",
+    d2b: 'Sie können aufgezeichnete Beispiele des Assistenten durchklicken. Eine Anleitung zeigt, was anzuklicken ist: <a href="guided/">Schritt-für-Schritt-Version öffnen</a> (auf Englisch). Für den Fragebogen ist das nicht nötig.'
+  };
+  const EN = { title: document.title };
+  document.querySelectorAll("[data-t]").forEach(e => { EN[e.dataset.t] = e.innerHTML; });
+  let lang = "en";
+  function setLang(l, keep) {
+    lang = l === "de" ? "de" : "en";
+    const T = lang === "de" ? DE : EN;
+    document.documentElement.lang = lang; document.title = T.title;
+    document.querySelectorAll("[data-t]").forEach(e => { e.innerHTML = T[e.dataset.t]; });
+    document.getElementById("lEn").setAttribute("aria-pressed", lang === "en"); document.getElementById("lDe").setAttribute("aria-pressed", lang === "de");
+    if (SURVEY_URL) go.href = SURVEY_URL + "?lang=" + lang;
+    else { go.classList.add("off"); go.textContent = lang === "de" ? "Fragebogen (Link folgt)" : "Questionnaire (link follows)"; document.getElementById("goNote").textContent = ""; }
+    const v = document.getElementById("vid"), src = "video_" + lang + ".mp4";
+    if (!v.getAttribute("src").endsWith(src)) { v.pause(); v.poster = "poster_" + lang + ".jpg"; v.src = src; v.load(); }
+    if (!keep) { try { localStorage.setItem("studyLang", lang); } catch (e) {} }
+  }
+  document.getElementById("lEn").onclick = () => setLang("en"); document.getElementById("lDe").onclick = () => setLang("de");
+  (function(){
+    let l = new URLSearchParams(location.search).get("lang");
+    if (!l) { try { l = localStorage.getItem("studyLang"); } catch (e) {} }
+    if (!l) l = (navigator.language || "en").toLowerCase().startsWith("de") ? "de" : "en";
+    setLang(l, true);
+  })();
+
+  // own controls below the picture (the controls of the browser lie on the picture and would cover the captions)
+  (function(){
+    const v = document.getElementById("vid"), player = document.getElementById("player"), screen = document.getElementById("screen"),
+          big = document.getElementById("big"), pp = document.getElementById("pp"), icon = document.getElementById("ppIcon"),
+          seek = document.getElementById("seek"), time = document.getElementById("time"), fs = document.getElementById("fs");
+    const PLAY = '<path d="M6 4l14 8-14 8z"/>', PAUSE = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+    v.controls = false; document.documentElement.classList.add("js"); big.hidden = false;
+    const mmss = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+    let dragging = false;
+    const show = () => {
+      if (!dragging && v.duration) seek.value = Math.round(1000 * v.currentTime / v.duration);
+      time.textContent = mmss(v.currentTime) + " / " + mmss(v.duration);
+    };
+    const toggle = () => { if (v.paused || v.ended) v.play(); else v.pause(); };
+    const state = () => { const on = !v.paused && !v.ended; icon.innerHTML = on ? PAUSE : PLAY; pp.setAttribute("aria-label", on ? "Pause" : "Play"); big.hidden = on || v.currentTime > 0 && !v.ended; };
+    pp.onclick = toggle; big.onclick = ev => { ev.stopPropagation(); toggle(); }; screen.onclick = toggle;
+    ["play", "pause", "ended"].forEach(e => v.addEventListener(e, state));
+    ["timeupdate", "loadedmetadata", "durationchange"].forEach(e => v.addEventListener(e, show));
+    seek.addEventListener("input", () => { dragging = true; if (v.duration) { v.currentTime = v.duration * seek.value / 1000; time.textContent = mmss(v.currentTime) + " / " + mmss(v.duration); } });
+    seek.addEventListener("change", () => { dragging = false; });
+    fs.onclick = () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (player.requestFullscreen) player.requestFullscreen();
+      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();      // iPhone: only the video itself can go full screen
+    };
+    document.addEventListener("keydown", ev => { if (ev.code === "Space" && document.activeElement === document.body) { ev.preventDefault(); toggle(); } });
+    show(); state();
+  })();
+</script>
+</body>
+</html>
